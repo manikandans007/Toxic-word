@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+mlenv/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Secrets and Config
+.env
+.env.*
+serviceAccountKey.json
+secrets.json
+credentials.json
+*.pem
+*.key
+
+# Large Files and Archives
+*.zip
+*.tar
+*.gz
+*.rar
+miniproject.zip
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Models (Keep small models, ignore large ones if any)
+# model.h5 and tokenizer.bin are around 9MB each, which is fine for GitHub

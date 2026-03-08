@@ -1,0 +1,56 @@
+/* Missing.css */
+body {
+  background-image: linear-gradient(79deg,#000000,#798e9c,rgb(30, 173, 229));
+}
+ Container styles
+.bgchange {
+  background-color: #ffffff; /* Background color for the card */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+  padding: 20px;
+} 
+
+
+/* Heading styles */
+.heading {
+  text-align: center;
+}
+
+.heading h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+/* Paragraph styles */
+.para {
+  text-align: left;
+}
+
+.para p {
+  font-size: 1.3rem;
+  color: #fff;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Link styles for "Visit Our Homepage" */
+.flexGrow {
+  display: flex;
+  justify-content: center;
+}
+
+.flexGrow a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.flexGrow a:hover {
+  background-color: #0056b3;
+}
