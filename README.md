@@ -1,87 +1,88 @@
-# Toxic Word Detection System
+# 🚫 Toxic Word Detection System
 
-The **Toxic Word Detection System** is an ML-based application designed to identify bullying, toxic, or sarcastic comments in public applications. It categorizes comments into various levels of toxicity (toxic, severe toxic, obscene, threat, insult, identity hate) and allows super-users to manage these comments.
+[![ML-Powered](https://img.shields.io/badge/ML-Powered-blue.svg)](https://tensorflow.org)
+[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61dafb.svg)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933.svg)](https://nodejs.org/)
+[![Flask](https://img.shields.io/badge/ML%20Server-Flask-black.svg)](https://flask.palletsprojects.com/)
 
-## Project Structure
+An advanced Machine Learning solution to detect and categorize cyberbullying, toxicity, and sarcasm in public digital spaces.
 
-- `/miniproject/miniproject/frontend-mini-project`: React/Vite frontend.
-- `/miniproject/miniproject/backend-mini-project`: Node.js/Express backend.
-- `/miniproject/miniproject/ml-server`: Flask-based ML inference server.
+## 🌟 Overview
 
-## Features
-
-- **Toxicity Identification**: Real-time classification of text comments.
-- **Ranking**: Identifying the severity of comments.
-- **Super User Dashboard**: View flagged comments and take action (delete or keep).
-- **Public Integration**: Designed to be integrated into public comment sections.
+**Toxic Word** is a full-stack application that leverages Deep Learning to monitor public discourse. Unlike traditional filters that work on simple keyword blacklists, this system analyzes the **intent** and **severity** of comments, allowing for a nuanced approach to community moderation.
 
 ---
 
-## Setup and Installation
+## 🏗️ Project Architecture
 
-### 1. ML Server (Python)
-The ML server handles the actual prediction using a pre-trained Keras model.
+The system is composed of three primary modules:
 
-1. Navigate to `miniproject/miniproject/ml-server`.
-2. (Optional) Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Important**: Since the backend also uses port 5000, start the ML server on port **5001**:
-   ```bash
-   flask run --port=5001
-   ```
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend** | React, Vite, TailwindCSS | User Interface & Dashboards |
+| **Backend** | Node.js, Express, MongoDB | Orchestration, User Management & Persistence |
+| **ML Server** | Python, Flask, Keras | Toxicity Inference & Classification |
 
-### 2. Backend (Node.js)
-The backend manages users, comments, and interactions with the ML server.
+---
 
+## 🔄 Core Application Flow (Intelligence)
+
+The application does not block blindly; it uses a sophisticated multi-stage validation process.
+
+### 1. New Post Lifecycle
+- **Submission**: User submits a post.
+- **Inference**: Backend sends content to the ML Server (Port 5001).
+- **Categorization**: ML model predicts scores for `toxic`, `insult`, `obscene`, `threat`, and `identity_hate`.
+- **Validation**: 
+  - If scores are low, the post is marked `verified: true` and goes live.
+  - If high, it is marked `verified: false` and sent to the **Super User Review Queue**.
+
+### 2. Comment Lifecycle (Inline Protection)
+- Comments are analyzed in real-time.
+- If the ML score exceeds a specific threshold (toxic > 0.1), the comment is **rejected immediately** and never stored.
+
+---
+
+## 🚀 Execution & Setup Guide
+
+### Prerequisites
+- Node.js (v16+)
+- Python 3.8+
+- MongoDB
+
+### Step 1: ML Server (The Brain)
+```bash
+cd miniproject/miniproject/ml-server
+pip install -r requirements.txt
+flask run --port=5001
+```
+
+### Step 2: Backend (The Heart)
 1. Navigate to `miniproject/miniproject/backend-mini-project`.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Setup environment variables:
-   - Copy `.env.example` to `.env`.
-   - Update `MONGO_URI` with your MongoDB connection string.
-   - Update other credentials as needed.
-4. Start the server:
-   ```bash
-   node server.js
-   ```
-   (Runs on port 5000).
+2. `npm install`
+3. Setup `.env` (Use `.env.example` as a template).
+4. `node server.js` (Runs on Port 5000).
 
-### 3. Frontend (React/Vite)
-The user interface for the application.
-
+### Step 3: Frontend (The Face)
 1. Navigate to `miniproject/miniproject/frontend-mini-project`.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   (Typically runs on port 5173).
+2. `npm install`
+3. `npm run dev` (Runs on Port 5173).
 
 ---
 
-## Recent Project Changes & Security
+## 🔒 Security & Optimization
 
-To prepare this project for GitHub, the following changes were implemented:
+To ensure a production-ready repository, the following enhancements were implemented:
 
-- **Consolidated Repository**: Multiple nested Git repositories were cleaned up into this single root repository.
-- **Security Hardening**:
-  - Sensitive files like `.env` and `serviceAccountKey.json` are now ignored via `.gitignore`.
-  - Created `.env.example` templates for easier configuration.
-- **Dependency Management**:
-  - `node_modules` and Python virtual environments (`mlenv`) were removed and added to `.gitignore` to keep the repository lightweight.
-- **Cleanup**: Large archives (like `miniproject.zip`) were excluded to stay within GitHub's file size limits.
+- **Secret Masking**: All sensitive credentials removed from Git history.
+- **Optimized Repository**: Excluded heavy `node_modules`, `mlenv`, and `.zip` files via a robust `.gitignore`.
+- **Environment Templates**: Provided `.env.example` for secure deployment.
+- **Clean Git History**: Consolidted nested repositories into a single unified workspace.
 
-## Contributors
-- Manikandan ([manikandans007](https://github.com/manikandans007))
+---
+
+## 👤 Super User Access
+
+Accounts with the type `Core` have access to the **Review Dashboard**, where they can manually override ML decisions to ensure 100% moderation accuracy.
+
+Developed by **[Manikandan](https://github.com/manikandans007)**
