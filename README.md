@@ -4,8 +4,6 @@ The **Toxic Word Detection System** is an ML-based application designed to ident
 
 ## Project Structure
 
-- `/documentation`: Contains project abstracts, presentations, and design diagrams.
-- `/given model`: Original model design files and diagrams.
 - `/miniproject/miniproject/frontend-mini-project`: React/Vite frontend.
 - `/miniproject/miniproject/backend-mini-project`: Node.js/Express backend.
 - `/miniproject/miniproject/ml-server`: Flask-based ML inference server.
